@@ -34,7 +34,16 @@ This preview is unsigned. Windows may show a SmartScreen warning, and managed wo
 2. On Windows, choose a model under **Change model**. On Mac, choose a model and click **Use for answers**. The provider bills the account that owns the key.
 3. In the floating bar, type “What is a database index?” and press **Enter**. To practice with your own material, open **Modes** and add your résumé or notes. Turnstone can read text-based PDFs, Word documents, PowerPoint slides, Markdown, text and common source files.
 
-**To use audio**, verify a separate Deepgram key in **Security**. On Mac, click **Use for listening**. Choose your microphone or meeting audio, start listening, then press **Assist** when you want an answer. Typed questions only need an answer key.
+## Hear the room and the laptop on Windows
+
+1. Open **Turnstone → Settings → Security**. Verify your answer key and choose a model. Then verify a separate **Deepgram** key for listening. You can open Turnstone without signing in. Live answers and transcription need internet access and working keys.
+2. Open **Settings → General → Audio** in Turnstone. Turn on **Microphone** to hear people in the room and **Meeting audio** to hear voices playing on the laptop. Meeting audio is off on a new install. If someone in the room will ask the questions, set **Microphone speaker** to **Room · unverified**. Click **Save preferences**.
+3. On the floating bar, click the waveform button **Start Audio Session**. When **Allow audio capture** appears, click it. Keep **Use screen** off if you only want audio. Turnstone sends the enabled audio to Deepgram for transcription.
+4. **Try both inputs.** Say a short question near the microphone and check **Transcript**. Then play a spoken question on the laptop and check for those words. Headphones make it easier to tell the two inputs apart. With the question field empty, press **Ctrl+Alt+Enter** (the default Assist shortcut) to get an answer to the question you just heard. Click **Stop recording** when you finish.
+
+**If the microphone is blocked**, open **Windows Settings → Privacy & security → Microphone**. Turn on **Microphone access**, **Let apps access your microphone** and **Let desktop apps access your microphone**. Return to Turnstone and start audio again. Windows uses a shared permission for desktop apps, so you may not see a separate Turnstone switch. [Microsoft microphone guide](https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows)
+
+**On Mac**, verify the Deepgram key in **Security** and click **Use for listening**. Allow the macOS permissions for the audio sources you choose. Typed questions on either platform only need an answer key.
 
 ## What has been tested
 
