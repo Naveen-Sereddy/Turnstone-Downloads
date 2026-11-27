@@ -1,38 +1,47 @@
 # Turnstone
 
-Turnstone tho mee resume, notes aadhaaramga interview practice cheyyavachchu. Prashna type cheyyandi, leda mock interviewlo maatlaadina tarvaata **Assist** nokkandi. App mee answer provider dvaara samaadhaanam choopistundi.
+Practice interviews with your résumé and notes. Type a question, or turn on listening during a mock interview. Press **Assist** when you want a suggested answer.
 
-**[Windows 11 kosam download — Intel / AMD (x64)](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-x64-0.3.0-Setup.exe)**
+## Download Turnstone
 
-**[Windows 11 kosam download — Snapdragon / Arm64](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-arm64-0.3.0-Setup.exe)**
+Choose the installer for your computer. You can download it without a GitHub account.
 
-**[Mac kosam download — macOS 15+, Apple Silicon mariyu Intel](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg)**
+| Computer | Installer |
+| --- | --- |
+| Windows 11 with an Intel or AMD processor | [Download for Windows x64](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-x64-0.3.0-Setup.exe) |
+| Windows 11 with an Arm processor, such as Snapdragon | [Download for Windows Arm64](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-arm64-0.3.0-Setup.exe) |
+| Mac with Apple silicon or Intel, running macOS 15 or later | [Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) |
 
-## Windowslo install cheyadam
+## Install on Windows
 
-1. **Start → Settings → System → About** teravandi. **System type** lo “x64-based processor” unte paina Intel / AMD link nokkandi. “ARM-based processor” unte Arm64 link nokkandi.
-2. **Downloads** folderlo `Turnstone-Windows-…-Setup.exe` ni double-click cheyyandi. Idi mee Windows accountlo install avutundi. Malli open cheyadaaniki **Start → Turnstone** enchukondi. GitHub login, ZIP extraction, Node leda Swift avasaram ledu.
-3. Setup guide kanipiste **Add API keys** nokkandi. Leda floating barlo Turnstone logo nokki **Settings → Security** ki vellandi. Answer API key paste chesi **Issued by** lo daanni ichchina service enchukondi. Choopinchina hostname sarigga unte **Verify key** nokkandi. **Change model** lo model enchukondi.
-4. Floating barlo prashna type cheyyandi. Modati testki “What is a database index?” ani adigi **Enter** nokkandi. Mee resume tho practice cheyadaaniki **Modes** lo file jodinchandi. Text unna PDF, DOCX, PowerPoint, Markdown, text, source-code files chadavagaladu.
-5. Maatlaadi practice cheyyaalante **Security** lo separate Deepgram API key verify cheyyandi. **General** lo microphone leda meeting audio enchukoni waveform button nokkandi. Permission adigithe meeru vaadaalanukunna inputki ivvandi. Transcript vachchaaka answer kosam **Assist** nokkandi. Typed questionski Deepgram avasaram ledu.
+1. If you are unsure which installer to use, open **Start → Settings → System → About**. Under **System type**, choose the x64 download for an “x64-based processor” or the Arm64 download for an “ARM-based processor.”
+2. Open **Downloads** and double-click the Turnstone file ending in `Setup.exe`. It installs the app for your Windows account.
+3. Open **Start → Turnstone**. In the setup window, click **Add API keys**.
 
-Ee preview installer unsigned. Windows SmartScreen “Windows protected your PC” ani choopinchavachchu. Managed laptop policy installni aapithe mee device adminni sampradinchandi. File meeda sandeham unte release lo unna SHA-256 tho download checksum saripolchavachchu. [Microsoft SmartScreen vivaraalu](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+This preview is unsigned. Windows may show a SmartScreen warning, and managed work or school computers may block the installer. If your device blocks it, contact your administrator. [About SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
-## Maclo install cheyadam
+<a name="maclo-install-cheyadam"></a>
 
-1. **Apple menu → About This Mac** lo macOS 15 leda tharvaatha version undo choodandi. Paina unna Mac link Apple Silicon, Intel renditiki oke DMG istundi.
-2. DMG terichi **Turnstone** ni **Applications** ki drag cheyyandi. Disk image eject chesi **Applications → Turnstone** teravandi. Idi locally signed internal preview. Apple notarization ledu kaabatti kotha Maclo Gatekeeper launchni aapavachchu.
-3. Setup guide lo **Add API keys** nokkandi. **Security** lo answer key verify chesi model enchukoni **Use for answers** nokkandi. Audio kaavaalante Deepgram key verify chesi **Use for listening** nokkandi.
-4. Oka prashna type chesi **Enter** nokkandi. Audio leda screen context vaadinappudu maatrame avasaramaina macOS permissions ivvandi. Mundu nunchi install ayina Maclo unna workspace, kotha machinelo automaticga kanipinchadu.
+## Install on Mac
 
-## Rendu platformlalo em vastundi?
+1. Open **Apple menu → About This Mac** and check that you have macOS 15 or later.
+2. Open the downloaded `.dmg` file. Drag **Turnstone** into **Applications**, then eject the disk image.
+3. Open **Applications → Turnstone** and click **Add API keys**. This preview is signed locally and has no Apple notarization. Gatekeeper may block it on a new Mac.
 
-Typed questions, follow-ups, Modes, transcript, History, Markdown export rendu editionslo unnayi. Live answerski internet mariyu active answer-provider key avasaram. Usage aa key accountki bill avutundi. API keys ni app **Security** lone ivvandi. GitHub issue lo paste cheyyakandi.
+## Ask your first question
 
-Windows meeting audio motham output mix nunchi vastundi. Maclo oka app audio maatrame enchukovachchu. Maclo original documents unchukovadam, paata Drive-primary workspace teravadam kuda unnayi. Mee mic, mee provider key, mee meeting app screen-share mee laptoplo test cheyyaali.
+1. In **Settings → Security**, paste the API key for your answer service. Choose the service that issued it and click **Verify key**.
+2. On Windows, choose a model under **Change model**. On Mac, choose a model and click **Use for answers**. The provider bills the account that owns the key.
+3. In the floating bar, type “What is a database index?” and press **Enter**. To practice with your own material, open **Modes** and add your résumé or notes. Turnstone can read text-based PDFs, Word documents, PowerPoint slides, Markdown, text and common source files.
 
-Windows x64, Arm64 runnerslo installer ni install chesi Start menu nunchi terichinappudu **Add API keys** button kanipinchindi. Mac DMG nunchi terichina app 370/370 offline native checks pass ayyindi. Ee testslo live provider answer leda mee laptop microphone verify kaaledu.
+**To use audio**, verify a separate Deepgram key in **Security**. On Mac, click **Use for listening**. Choose your microphone or meeting audio, start listening, then press **Assist** when you want an answer. Typed questions only need an answer key.
 
-[Version, installer files mariyu checksums](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
+## What has been tested
+
+Both Windows installers passed an installed-app check. On x64 and Arm64, opening Turnstone from the Start menu showed the first-time setup window. The app in the Mac disk image passed 370 of 370 offline checks. Live answers, physical microphones and screen sharing still need testing on the computer you will use.
+
+Both editions support typed questions, follow-ups, transcripts, History and Markdown export. Windows captures the computer’s combined audio output. Mac also lets you choose audio from one app, keep original documents and open an existing Google Drive workspace.
+
+[Release files and SHA-256 checksums](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
