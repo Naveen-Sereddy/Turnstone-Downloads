@@ -31,6 +31,8 @@ Typed questions, follow-ups, Modes, transcript, History, Markdown export rendu e
 
 Windows meeting audio motham output mix nunchi vastundi. Maclo oka app audio maatrame enchukovachchu. Maclo original documents unchukovadam, paata Drive-primary workspace teravadam kuda unnayi. Mee mic, mee provider key, mee meeting app screen-share mee laptoplo test cheyyaali.
 
+Windows x64, Arm64 runnerslo installer ni install chesi Start menu nunchi terichinappudu **Add API keys** button kanipinchindi. Mac DMG nunchi terichina app 370/370 offline native checks pass ayyindi. Ee testslo live provider answer leda mee laptop microphone verify kaaledu.
+
 [Version, installer files mariyu checksums](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
