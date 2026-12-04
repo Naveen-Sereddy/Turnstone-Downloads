@@ -110,7 +110,7 @@ jobs:
           $workspace = Join-Path $env:APPDATA 'Turnstone\Workspace'
           $ExpectedSID = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
           # electron-builder derives this UUIDv5 from com.turnstone.interviews.windows.
-          $productKey = '4d775216-4298-5fbc-a6bc-b4d60dafd642'
+          $uninstallRegistrationId = '4d775216-4298-5fbc-a6bc-b4d60dafd642'
           function Registrations {
               $hive = [Microsoft.Win32.RegistryKey]::OpenBaseKey('Users', 'Registry64')
               try {
@@ -122,7 +122,7 @@ jobs:
                           if (!$key) { continue }
                           try {
                               $name = $key.GetValue('DisplayName')
-                              if ($id -ieq $productKey -or $name -match '^Turnstone(?: \d[0-9A-Za-z.+-]*)?$') {
+                              if ($id -ieq $uninstallRegistrationId -or $name -match '^Turnstone(?: \d[0-9A-Za-z.+-]*)?$') {
                                   [pscustomobject]@{ Id=$id; Name=$name; Version=$key.GetValue('DisplayVersion'); Command=$key.GetValue('UninstallString') }
                               }
                           } finally { $key.Dispose() }
@@ -132,7 +132,7 @@ jobs:
           }
           function Assert-InstalledRegistration($record, [string]$version, [string]$exe) {
               $uninstaller = Join-Path (Split-Path $exe) 'Uninstall Turnstone.exe'
-              if ($record.Id -ine $productKey -or !$version -or $record.Version -cne $version -or $record.Name -cne "Turnstone $version" -or
+              if ($record.Id -ine $uninstallRegistrationId -or !$version -or $record.Version -cne $version -or $record.Name -cne "Turnstone $version" -or
                   $record.Command -ine ('"' + $uninstaller + '" /currentuser') -or !(Test-Path -LiteralPath $uninstaller -PathType Leaf)) {
                   throw 'The current-user uninstall registration does not identify the installed Turnstone version and uninstaller.'
               }

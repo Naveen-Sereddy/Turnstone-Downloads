@@ -6,7 +6,7 @@ if (!$match.Success) { throw 'Installation workflow step missing.' }
 $ast = [Management.Automation.Language.Parser]::ParseInput($match.Groups['body'].Value,[ref]$null,[ref]($errors=$null))
 if ($errors) { throw ($errors | Out-String) }
 $helper = $ast.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Assert-InstalledRegistration'},$true)
-$id = $ast.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -ceq '$productKey'},$true)
+$id = $ast.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -ceq '$uninstallRegistrationId'},$true)
 if (!$helper -or !$id) { throw 'Registration validator or product identifier missing.' }
 Invoke-Expression $id.Extent.Text
 Invoke-Expression $helper.Extent.Text
