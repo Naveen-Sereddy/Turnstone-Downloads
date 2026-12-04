@@ -1,10 +1,17 @@
 name: Verify published Windows installer
+run-name: Verify ${{ inputs.release_channel || 'production' }} Windows installer on ${{ inputs.architecture }}
 
 on:
   workflow_dispatch:
     inputs:
+      release_channel:
+        description: Published release channel
+        type: choice
+        required: true
+        default: production
+        options: [production, candidate-prerelease]
       tag:
-        description: Published production release tag in Turnstone Downloads
+        description: Published release tag in Turnstone Downloads
         required: true
         type: string
       asset_id:
@@ -37,6 +44,7 @@ jobs:
     runs-on: ${{ inputs.architecture == 'arm64' && 'windows-11-arm' || 'windows-2025' }}
     timeout-minutes: 12
     env:
+      RELEASE_CHANNEL: ${{ inputs.release_channel || 'production' }}
       RELEASE_TAG: ${{ inputs.tag }}
       ASSET_ID: ${{ inputs.asset_id }}
       FILENAME: ${{ inputs.filename }}
@@ -59,9 +67,17 @@ jobs:
           $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
           $headers = @{ Accept = 'application/vnd.github+json' }
           $release = Invoke-RestMethod "$api/tags/$env:RELEASE_TAG" -Headers $headers
-          if ($release.draft -or $release.prerelease -or !$release.published_at -or $release.tag_name -cne $env:RELEASE_TAG) {
-            throw 'A published production release is required.'
+          if ($release.draft -isnot [bool] -or $release.draft -or $release.prerelease -isnot [bool] -or
+              !$release.published_at -or $release.tag_name -cne $env:RELEASE_TAG) {
+            throw 'A published release matching the selected tag is required.'
           }
+          if ($env:RELEASE_CHANNEL -ceq 'production') {
+            if ($release.prerelease) { throw 'Production verification requires a production release.' }
+          } elseif ($env:RELEASE_CHANNEL -ceq 'candidate-prerelease') {
+            if (!$release.prerelease -or $env:FILENAME -cne 'Turnstone-Windows-Setup.exe') {
+              throw 'Candidate verification requires a published prerelease with the universal Windows installer.'
+            }
+          } else { throw 'Unknown release channel.' }
           $asset = @($release.assets | Where-Object { [string]$_.id -ceq $env:ASSET_ID -and $_.name -ceq $env:FILENAME -and $_.state -ceq 'uploaded' })
           if ($asset.Count -ne 1 -or $asset[0].digest -ine "sha256:$env:EXPECTED_SHA") { throw 'Published installer identity or digest mismatch.' }
           $installer = Join-Path $env:RUNNER_TEMP $env:FILENAME
@@ -81,7 +97,7 @@ jobs:
           $entry = '^([a-fA-F0-9]{64})\s+\*?' + [regex]::Escape($env:FILENAME) + '$'
           $lines = @(Get-Content $sumPath | Where-Object { $_ -cmatch $entry })
           if ($lines.Count -ne 1 -or $lines[0].Substring(0, 64) -ine $env:EXPECTED_SHA) { throw 'Published checksum entry does not match the installer.' }
-          "Downloaded $env:FILENAME ($($asset[0].size) bytes), release $env:RELEASE_TAG, asset $env:ASSET_ID. SHA-256 $env:EXPECTED_SHA." >> $env:GITHUB_STEP_SUMMARY
+          "Downloaded $env:FILENAME ($($asset[0].size) bytes), channel $env:RELEASE_CHANNEL, release $env:RELEASE_TAG, asset $env:ASSET_ID. SHA-256 $env:EXPECTED_SHA." >> $env:GITHUB_STEP_SUMMARY
 
       - name: Install and launch from Start, then uninstall
         shell: pwsh
@@ -137,4 +153,4 @@ jobs:
           $deadline = [DateTime]::UtcNow.AddSeconds(45)
           while (((Test-Path $target) -or (Test-Path $shortcut) -or @(Registrations).Count) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 300 }
           if ((Test-Path $target) -or (Test-Path $shortcut) -or @(Registrations).Count) { throw 'App, shortcut or uninstall registration survived uninstall.' }
-          "Verified installed source $env:SOURCE_REVISION on native $nativeArch, Authenticode $signature, Start menu first launch, API setup control and uninstall. No provider credentials used." >> $env:GITHUB_STEP_SUMMARY
+          "Verified $env:RELEASE_CHANNEL installed source $env:SOURCE_REVISION on native $nativeArch, Authenticode $signature, Start menu first launch, API setup control and uninstall. No provider credentials used." >> $env:GITHUB_STEP_SUMMARY
