@@ -4,7 +4,9 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-Choose the installer for your computer. You can download it without a GitHub account.
+Sign in to GitHub with an account that has access to **Turnstone Downloads**. If the link opens a 404 page, check which account you are using or ask the person who shared the link for an invitation. You only need access to this downloads repository.
+
+The Windows links below install the **0.3.0 preview**. Choose the installer for your computer.
 
 | Computer | Installer |
 | --- | --- |
@@ -30,13 +32,13 @@ This preview is unsigned. Windows may show a SmartScreen warning, and managed wo
 
 ## Ask your first question
 
-1. In **Settings → Security**, paste the API key for your answer service. Choose the service that issued it and click **Verify key**.
-2. On Windows, choose a model under **Change model**. On Mac, choose a model and click **Use for answers**. The provider bills the account that owns the key.
+1. In **Settings → Security**, paste the DeepSeek key you received. Under **Issued by**, choose **DeepSeek** and click **Verify key**.
+2. On Windows, select your DeepSeek answer model under **Change model**. To use audio, enter the second key, choose **Deepgram (listening)** and click **Verify key**. On Mac, choose an answer model and click **Use for answers**. The provider bills the account that owns the key.
 3. In the floating bar, type “What is a database index?” and press **Enter**. To practice with your own material, open **Modes** and add your résumé or notes. Turnstone can read text-based PDFs, Word documents, PowerPoint slides, Markdown, text and common source files.
 
 ## Hear the room and the laptop on Windows
 
-1. Open **Turnstone → Settings → Security**. Verify your answer key and choose a model. Then verify a separate **Deepgram** key for listening. You can open Turnstone without signing in. Live answers and transcription need internet access and working keys.
+1. Open **Turnstone → Settings → Security**. Verify your answer key and choose a model. Then verify a separate **Deepgram** key for listening. Opening the installed app requires no Turnstone account. Live answers and transcription need internet access and working keys.
 2. Open **Settings → General → Audio** in Turnstone. Turn on **Microphone** to hear people in the room and **Meeting audio** to hear voices playing on the laptop. Meeting audio is off on a new install. If someone in the room will ask the questions, set **Microphone speaker** to **Room · unverified**. Click **Save preferences**.
 3. On the floating bar, click the waveform button **Start Audio Session**. When **Allow audio capture** appears, click it. Keep **Use screen** off if you only want audio. Turnstone sends the enabled audio to Deepgram for transcription.
 4. **Try both inputs.** Say a short question near the microphone and check **Transcript**. Then play a spoken question on the laptop and check for those words. Headphones make it easier to tell the two inputs apart. With the question field empty, press **Ctrl+Alt+Enter** (the default Assist shortcut) to get an answer to the question you just heard. Click **Stop recording** when you finish.
