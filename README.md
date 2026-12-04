@@ -4,23 +4,19 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-You can download Turnstone without a GitHub account.
+**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.1-71/Turnstone-Windows-Setup.exe)** · Windows 0.3.1, build 71 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
 
-The Windows links below install the **0.3.0 preview**. Choose the installer for your computer.
+[Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) · macOS 15 or later, Intel and Apple silicon.
 
-| Computer | Installer |
-| --- | --- |
-| Windows 11 with an Intel or AMD processor | [Download for Windows x64](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-x64-0.3.0-Setup.exe) |
-| Windows 11 with an Arm processor, such as Snapdragon | [Download for Windows Arm64](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-Windows-arm64-0.3.0-Setup.exe) |
-| Mac with Apple silicon or Intel, running macOS 15 or later | [Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) |
+## Install and start on Windows
 
-## Install on Windows
+1. Open the downloaded **Turnstone-Windows-Setup.exe**. It installs for your Windows account.
+2. Open **Start → Turnstone**, then choose **Add API keys**.
+3. Paste your DeepSeek key. Under **Issued by**, choose **DeepSeek**, then **Verify and save key**. Under **Change model**, choose an available DeepSeek model if one is not already active.
+4. Paste your Deepgram key in the same field, choose **Deepgram (listening)**, then **Verify and save key**.
+5. Type a practice question in the floating bar and press **Enter**. For a spoken question, use **Start Audio Session** and approve capture when prompted.
 
-1. If you are unsure which installer to use, open **Start → Settings → System → About**. Under **System type**, choose the x64 download for an “x64-based processor” or the Arm64 download for an “ARM-based processor.”
-2. Open **Downloads** and double-click the Turnstone file ending in `Setup.exe`. It installs the app for your Windows account.
-3. Open **Start → Turnstone**. In the setup window, click **Add API keys**.
-
-This preview is unsigned. Windows may show a SmartScreen warning, and managed work or school computers may block the installer. If your device blocks it, contact your administrator. [About SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+Live answers and transcription require internet access. The services bill the accounts that own the keys. This installer is unsigned. If SmartScreen or a workplace policy blocks it, contact your device administrator. [About SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
 <a name="maclo-install-cheyadam"></a>
 
@@ -30,11 +26,7 @@ This preview is unsigned. Windows may show a SmartScreen warning, and managed wo
 2. Open the downloaded `.dmg` file. Drag **Turnstone** into **Applications**, then eject the disk image.
 3. Open **Applications → Turnstone** and click **Add API keys**. This preview is signed locally and has no Apple notarization. Gatekeeper may block it on a new Mac.
 
-## Ask your first question
-
-1. In **Settings → Security**, paste the DeepSeek key you received. Under **Issued by**, choose **DeepSeek** and click **Verify key**.
-2. On Windows, select your DeepSeek answer model under **Change model**. To use audio, enter the second key, choose **Deepgram (listening)** and click **Verify key**. On Mac, choose an answer model and click **Use for answers**. The provider bills the account that owns the key.
-3. In the floating bar, type “What is a database index?” and press **Enter**. To practice with your own material, open **Modes** and add your résumé or notes. Turnstone can read text-based PDFs, Word documents, PowerPoint slides, Markdown, text and common source files.
+In **Settings → Security**, verify your DeepSeek key, choose a model and click **Use for answers**. For listening, verify the Deepgram key and click **Use for listening**. Type a question in the floating bar and press **Enter**. In **Modes**, you can add your résumé and practice notes.
 
 ## Hear the room and the laptop on Windows
 
@@ -45,14 +37,8 @@ This preview is unsigned. Windows may show a SmartScreen warning, and managed wo
 
 **If the microphone is blocked**, open **Windows Settings → Privacy & security → Microphone**. Turn on **Microphone access**, **Let apps access your microphone** and **Let desktop apps access your microphone**. Return to Turnstone and start audio again. Windows uses a shared permission for desktop apps, so you may not see a separate Turnstone switch. [Microsoft microphone guide](https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows)
 
-**On Mac**, verify the Deepgram key in **Security** and click **Use for listening**. Allow the macOS permissions for the audio sources you choose. Typed questions on either platform only need an answer key.
+## Release details
 
-## What has been tested
-
-Both Windows installers passed an installed-app check. On x64 and Arm64, opening Turnstone from the Start menu showed the first-time setup window. The app in the Mac disk image passed 370 of 370 offline checks. Live answers, physical microphones and screen sharing still need testing on the computer you will use.
-
-Both editions support typed questions, follow-ups, transcripts, History and Markdown export. Windows captures the computer’s combined audio output. Mac also lets you choose audio from one app, keep original documents and open an existing Google Drive workspace.
-
-[Release files and SHA-256 checksums](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
+The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.1-71) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
