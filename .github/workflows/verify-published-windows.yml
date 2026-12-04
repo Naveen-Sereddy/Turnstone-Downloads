@@ -46,8 +46,6 @@ jobs:
     steps:
       - name: Download the published installer and verify its independent checksums
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:GITHUB_REPOSITORY -cne 'Naveen-Sereddy/Turnstone-Downloads' -or $env:GITHUB_REF -cne 'refs/heads/main') {
@@ -59,16 +57,17 @@ jobs:
             throw 'Invalid release tag, asset ID, installer name, SHA-256 or source revision.'
           }
           $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
-          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $headers = @{ Accept = 'application/vnd.github+json' }
           $release = Invoke-RestMethod "$api/tags/$env:RELEASE_TAG" -Headers $headers
           if ($release.draft -or $release.prerelease -or !$release.published_at -or $release.tag_name -cne $env:RELEASE_TAG) {
             throw 'A published production release is required.'
           }
           $asset = @($release.assets | Where-Object { [string]$_.id -ceq $env:ASSET_ID -and $_.name -ceq $env:FILENAME -and $_.state -ceq 'uploaded' })
           if ($asset.Count -ne 1 -or $asset[0].digest -ine "sha256:$env:EXPECTED_SHA") { throw 'Published installer identity or digest mismatch.' }
-          $headers.Accept = 'application/octet-stream'
           $installer = Join-Path $env:RUNNER_TEMP $env:FILENAME
-          Invoke-WebRequest "$api/assets/$env:ASSET_ID" -Headers $headers -OutFile $installer
+          $publicRelease = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG"
+          if ($asset[0].browser_download_url -cne "$publicRelease/$env:FILENAME") { throw 'Unexpected public download address.' }
+          Invoke-WebRequest "$publicRelease/$env:FILENAME" -OutFile $installer
           if ((Get-Item $installer).Length -ne $asset[0].size -or (Get-FileHash $installer -Algorithm SHA256).Hash -ine $env:EXPECTED_SHA) {
             throw 'Downloaded installer does not match the verified native build.'
           }
@@ -78,7 +77,7 @@ jobs:
             throw 'Missing or invalid published checksum file.'
           }
           $sumPath = Join-Path $env:RUNNER_TEMP 'release-checksums.txt'
-          Invoke-WebRequest "$api/assets/$($checksum[0].id)" -Headers $headers -OutFile $sumPath
+          Invoke-WebRequest "$publicRelease/$($checksum[0].name)" -OutFile $sumPath
           $entry = '^([a-fA-F0-9]{64})\s+\*?' + [regex]::Escape($env:FILENAME) + '$'
           $lines = @(Get-Content $sumPath | Where-Object { $_ -cmatch $entry })
           if ($lines.Count -ne 1 -or $lines[0].Substring(0, 64) -ine $env:EXPECTED_SHA) { throw 'Published checksum entry does not match the installer.' }

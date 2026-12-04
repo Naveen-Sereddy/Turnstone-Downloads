@@ -4,7 +4,7 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-Sign in to GitHub with an account that has access to **Turnstone Downloads**. If the link opens a 404 page, check which account you are using or ask the person who shared the link for an invitation. You only need access to this downloads repository.
+You can download Turnstone without a GitHub account.
 
 The Windows links below install the **0.3.0 preview**. Choose the installer for your computer.
 
