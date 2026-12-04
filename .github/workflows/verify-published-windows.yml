@@ -108,8 +108,35 @@ jobs:
           $programs = [Environment]::GetFolderPath('Programs')
           $shortcut = Join-Path $programs 'Turnstone.lnk'
           $workspace = Join-Path $env:APPDATA 'Turnstone\Workspace'
-          $uninstallRoot = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
-          function Registrations { Get-ItemProperty $uninstallRoot -ErrorAction SilentlyContinue | Where-Object DisplayName -eq 'Turnstone' }
+          $ExpectedSID = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          # electron-builder derives this UUIDv5 from com.turnstone.interviews.windows.
+          $productKey = '4d775216-4298-5fbc-a6bc-b4d60dafd642'
+          function Registrations {
+              $hive = [Microsoft.Win32.RegistryKey]::OpenBaseKey('Users', 'Registry64')
+              try {
+                  $root = $hive.OpenSubKey("$ExpectedSID\Software\Microsoft\Windows\CurrentVersion\Uninstall")
+                  if (!$root) { return }
+                  try {
+                      foreach ($id in $root.GetSubKeyNames()) {
+                          $key = $root.OpenSubKey($id)
+                          if (!$key) { continue }
+                          try {
+                              $name = $key.GetValue('DisplayName')
+                              if ($id -ieq $productKey -or $name -match '^Turnstone(?: \d[0-9A-Za-z.+-]*)?$') {
+                                  [pscustomobject]@{ Id=$id; Name=$name; Version=$key.GetValue('DisplayVersion'); Command=$key.GetValue('UninstallString') }
+                              }
+                          } finally { $key.Dispose() }
+                      }
+                  } finally { $root.Dispose() }
+              } finally { $hive.Dispose() }
+          }
+          function Assert-InstalledRegistration($record, [string]$version, [string]$exe) {
+              $uninstaller = Join-Path (Split-Path $exe) 'Uninstall Turnstone.exe'
+              if ($record.Id -ine $productKey -or !$version -or $record.Version -cne $version -or $record.Name -cne "Turnstone $version" -or
+                  $record.Command -ine ('"' + $uninstaller + '" /currentuser') -or !(Test-Path -LiteralPath $uninstaller -PathType Leaf)) {
+                  throw 'The current-user uninstall registration does not identify the installed Turnstone version and uninstaller.'
+              }
+          }
           if ((Test-Path $shortcut) -or (Test-Path $workspace) -or @(Registrations).Count) { throw 'Turnstone is already present on this runner.' }
           $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
           $installer = Join-Path $env:RUNNER_TEMP $env:FILENAME
@@ -121,6 +148,9 @@ jobs:
           $installation = Split-Path $target
           $info = Get-Content (Join-Path $installation 'resources/core/build-info.json') -Raw | ConvertFrom-Json
           if ($info.source -ine $env:SOURCE_REVISION -or $info.architecture -ine $env:ARCHITECTURE) { throw 'Installed source revision or architecture mismatch.' }
+          $registered = @(Registrations)
+          if ($registered.Count -ne 1) { throw 'Expected exactly one current-user uninstall registration.' }
+          Assert-InstalledRegistration $registered[0] $info.version $target
           $signature = (Get-AuthenticodeSignature $installer).Status
           if ($signature -notin @('Valid', 'NotSigned')) { throw "Unexpected Authenticode result: $signature" }
           function AppProcesses { Get-Process Turnstone -ErrorAction SilentlyContinue | Where-Object Path -eq $target }
