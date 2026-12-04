@@ -1,0 +1,137 @@
+name: Verify published Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published production release tag in Turnstone Downloads
+        required: true
+        type: string
+      asset_id:
+        description: Published installer asset ID
+        required: true
+        type: string
+      filename:
+        description: Expected Windows installer filename
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the installer from the verified native build
+        required: true
+        type: string
+      revision:
+        description: Full source commit from the verified native build
+        required: true
+        type: string
+      architecture:
+        description: Native Windows runner architecture
+        required: true
+        type: choice
+        options: [x64, arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  published-install:
+    runs-on: ${{ inputs.architecture == 'arm64' && 'windows-11-arm' || 'windows-2025' }}
+    timeout-minutes: 12
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      ASSET_ID: ${{ inputs.asset_id }}
+      FILENAME: ${{ inputs.filename }}
+      EXPECTED_SHA: ${{ inputs.sha256 }}
+      SOURCE_REVISION: ${{ inputs.revision }}
+      ARCHITECTURE: ${{ inputs.architecture }}
+    steps:
+      - name: Download the published installer and verify its independent checksums
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REPOSITORY -cne 'Naveen-Sereddy/Turnstone-Downloads' -or $env:GITHUB_REF -cne 'refs/heads/main') {
+            throw 'Run this check from the main branch of Turnstone Downloads.'
+          }
+          if ($env:RELEASE_TAG -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$' -or $env:ASSET_ID -notmatch '^[1-9][0-9]{0,18}$' -or
+              $env:FILENAME -notmatch '^Turnstone-Windows-(?:(?:arm64|x64)(?:-[0-9.]+)?-)?Setup\.exe$' -or
+              $env:EXPECTED_SHA -notmatch '^[a-f0-9]{64}$' -or $env:SOURCE_REVISION -notmatch '^[a-f0-9]{40}$') {
+            throw 'Invalid release tag, asset ID, installer name, SHA-256 or source revision.'
+          }
+          $api = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $release = Invoke-RestMethod "$api/tags/$env:RELEASE_TAG" -Headers $headers
+          if ($release.draft -or $release.prerelease -or !$release.published_at -or $release.tag_name -cne $env:RELEASE_TAG) {
+            throw 'A published production release is required.'
+          }
+          $asset = @($release.assets | Where-Object { [string]$_.id -ceq $env:ASSET_ID -and $_.name -ceq $env:FILENAME -and $_.state -ceq 'uploaded' })
+          if ($asset.Count -ne 1 -or $asset[0].digest -ine "sha256:$env:EXPECTED_SHA") { throw 'Published installer identity or digest mismatch.' }
+          $headers.Accept = 'application/octet-stream'
+          $installer = Join-Path $env:RUNNER_TEMP $env:FILENAME
+          Invoke-WebRequest "$api/assets/$env:ASSET_ID" -Headers $headers -OutFile $installer
+          if ((Get-Item $installer).Length -ne $asset[0].size -or (Get-FileHash $installer -Algorithm SHA256).Hash -ine $env:EXPECTED_SHA) {
+            throw 'Downloaded installer does not match the verified native build.'
+          }
+          $checksum = @($release.assets | Where-Object name -CEQ ($env:FILENAME + '.sha256'))
+          if (!$checksum.Count) { $checksum = @($release.assets | Where-Object name -CEQ 'SHA256SUMS.txt') }
+          if ($checksum.Count -ne 1 -or $checksum[0].size -gt 1MB -or $checksum[0].state -cne 'uploaded') {
+            throw 'Missing or invalid published checksum file.'
+          }
+          $sumPath = Join-Path $env:RUNNER_TEMP 'release-checksums.txt'
+          Invoke-WebRequest "$api/assets/$($checksum[0].id)" -Headers $headers -OutFile $sumPath
+          $entry = '^([a-fA-F0-9]{64})\s+\*?' + [regex]::Escape($env:FILENAME) + '$'
+          $lines = @(Get-Content $sumPath | Where-Object { $_ -cmatch $entry })
+          if ($lines.Count -ne 1 -or $lines[0].Substring(0, 64) -ine $env:EXPECTED_SHA) { throw 'Published checksum entry does not match the installer.' }
+          "Downloaded $env:FILENAME ($($asset[0].size) bytes), release $env:RELEASE_TAG, asset $env:ASSET_ID. SHA-256 $env:EXPECTED_SHA." >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Install and launch from Start, then uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $nativeArch = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+          if ($nativeArch -ine $env:ARCHITECTURE) { throw 'Unexpected Windows architecture.' }
+          $programs = [Environment]::GetFolderPath('Programs')
+          $shortcut = Join-Path $programs 'Turnstone.lnk'
+          $workspace = Join-Path $env:APPDATA 'Turnstone\Workspace'
+          $uninstallRoot = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          function Registrations { Get-ItemProperty $uninstallRoot -ErrorAction SilentlyContinue | Where-Object DisplayName -eq 'Turnstone' }
+          if ((Test-Path $shortcut) -or (Test-Path $workspace) -or @(Registrations).Count) { throw 'Turnstone is already present on this runner.' }
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
+          $installer = Join-Path $env:RUNNER_TEMP $env:FILENAME
+          $p = Start-Process $installer -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $shortcut) -or @(Registrations).Count -ne 1) { throw 'Installation, Start shortcut or uninstall registration failed.' }
+          $target = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath
+          if (!(Test-Path $target -PathType Leaf) -or !(Split-Path $target -Leaf).Equals('Turnstone.exe', [StringComparison]::OrdinalIgnoreCase) -or
+              !$target.StartsWith($env:LOCALAPPDATA + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid installed Start menu target.' }
+          $installation = Split-Path $target
+          $info = Get-Content (Join-Path $installation 'resources/core/build-info.json') -Raw | ConvertFrom-Json
+          if ($info.source -ine $env:SOURCE_REVISION -or $info.architecture -ine $env:ARCHITECTURE) { throw 'Installed source revision or architecture mismatch.' }
+          $signature = (Get-AuthenticodeSignature $installer).Status
+          if ($signature -notin @('Valid', 'NotSigned')) { throw "Unexpected Authenticode result: $signature" }
+          function AppProcesses { Get-Process Turnstone -ErrorAction SilentlyContinue | Where-Object Path -eq $target }
+          if (@(AppProcesses).Count) { throw 'Silent install launched the product automatically.' }
+          Add-Type -AssemblyName UIAutomationClient
+          $buttonName = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Add API keys')
+          try {
+            Start-Process $shortcut
+            $deadline = [DateTime]::UtcNow.AddSeconds(60)
+            $ready = $false
+            do {
+              foreach ($appProcess in (AppProcesses)) {
+                if ($appProcess.MainWindowHandle -eq 0) { continue }
+                $window = [Windows.Automation.AutomationElement]::FromHandle($appProcess.MainWindowHandle)
+                $button = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $buttonName)
+                if ($button -and $button.Current.IsEnabled) { $ready = $true; break }
+              }
+              if (!$ready) { Start-Sleep -Milliseconds 300 }
+            } while (!$ready -and [DateTime]::UtcNow -lt $deadline)
+            if (!$ready) { throw 'Start menu launch did not show first-time API setup.' }
+          } finally {
+            AppProcesses | Stop-Process -Force
+          }
+          $p = Start-Process (Join-Path $installation 'Uninstall Turnstone.exe') -ArgumentList '/S' -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw 'Uninstaller failed.' }
+          $deadline = [DateTime]::UtcNow.AddSeconds(45)
+          while (((Test-Path $target) -or (Test-Path $shortcut) -or @(Registrations).Count) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 300 }
+          if ((Test-Path $target) -or (Test-Path $shortcut) -or @(Registrations).Count) { throw 'App, shortcut or uninstall registration survived uninstall.' }
+          "Verified installed source $env:SOURCE_REVISION on native $nativeArch, Authenticode $signature, Start menu first launch, API setup control and uninstall. No provider credentials used." >> $env:GITHUB_STEP_SUMMARY
