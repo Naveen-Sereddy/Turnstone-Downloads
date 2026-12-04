@@ -1,6 +1,6 @@
 # Exercise the workflow's actual download step using a local synthetic release and installer.
 $ErrorActionPreference = 'Stop'
-$workflow = Get-Content (Join-Path $PSScriptRoot '../.github/workflows/verify-published-windows.yml') -Raw
+$workflow = Get-Content (Join-Path $PSScriptRoot '../workflows/verify-published-windows.yml') -Raw
 $pattern = '(?ms)^      - name: Download the published installer[^\n]+\n        shell: pwsh\r?\n        run: \|\r?\n(?<script>.*?)^      - name: '
 $match = [regex]::Match($workflow, $pattern)
 if (!$match.Success -or $workflow -notmatch '(?m)^        default: production\r?$') { throw 'Expected download step and default production channel.' }
