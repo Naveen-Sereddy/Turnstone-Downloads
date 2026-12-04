@@ -111,6 +111,7 @@ jobs:
           function AppProcesses { Get-Process Turnstone -ErrorAction SilentlyContinue | Where-Object Path -eq $target }
           if (@(AppProcesses).Count) { throw 'Silent install launched the product automatically.' }
           Add-Type -AssemblyName UIAutomationClient
+          $desktop = [Windows.Automation.AutomationElement]::RootElement
           $buttonName = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Add API keys')
           try {
             Start-Process $shortcut
@@ -118,10 +119,13 @@ jobs:
             $ready = $false
             do {
               foreach ($appProcess in (AppProcesses)) {
-                if ($appProcess.MainWindowHandle -eq 0) { continue }
-                $window = [Windows.Automation.AutomationElement]::FromHandle($appProcess.MainWindowHandle)
-                $button = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $buttonName)
-                if ($button -and $button.Current.IsEnabled) { $ready = $true; break }
+                $pidCondition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty, [int]$appProcess.Id)
+                foreach ($window in $desktop.FindAll([Windows.Automation.TreeScope]::Children, $pidCondition)) {
+                  try { $button = $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $buttonName) }
+                  catch [Windows.Automation.ElementNotAvailableException] { continue }
+                  if ($button -and $button.Current.IsEnabled -and !$button.Current.IsOffscreen) { $ready = $true; break }
+                }
+                if ($ready) { break }
               }
               if (!$ready) { Start-Sleep -Milliseconds 300 }
             } while (!$ready -and [DateTime]::UtcNow -lt $deadline)
