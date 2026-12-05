@@ -4,7 +4,7 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.2-72/Turnstone-Windows-Setup.exe)** · Windows 0.3.2, build 72 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
+**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.3-73/Turnstone-Windows-Setup.exe)** · Windows 0.3.3, build 73 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
 
 [Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) · macOS 15 or later, Intel and Apple silicon.
 
@@ -19,6 +19,10 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 Live answers and transcription require internet access. The services bill the accounts that own the keys. This installer is unsigned. If SmartScreen or a workplace policy blocks it, contact your device administrator. [About SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
 <a name="maclo-install-cheyadam"></a>
+
+## Update Turnstone on Windows
+
+If you already have Turnstone, close it and install Build 73 over your current copy. Once Build 73 is installed, open **Settings → About**. When a newer build appears, choose **Update and restart**. Turnstone verifies the download, updates your installed copy and reopens the app.
 
 ## Install on Mac
 
@@ -45,6 +49,6 @@ Use **General chat** to ask questions without a prompt or files. To use your own
 
 ## Release details
 
-The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.2-72) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
+The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.3-73) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
