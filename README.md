@@ -4,7 +4,7 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.4-74/Turnstone-Windows-Setup.exe)** · Windows 0.3.4, build 74 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
+**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.5-75/Turnstone-Windows-Setup.exe)** · Windows 0.3.5, build 75 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
 
 [Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) · macOS 15 or later, Intel and Apple silicon.
 
@@ -15,6 +15,8 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 3. Paste your DeepSeek key. Under **Issued by**, choose **DeepSeek**, then **Verify and save key**. Under **Change model**, choose an available DeepSeek model if one is not already active.
 4. Paste your Deepgram key in the same field, choose **Deepgram (listening)**, then **Verify and save key**.
 5. Type a practice question in the floating bar and press **Enter**. For a spoken question, click **Start Audio Session**. Click the same button to stop. A fresh recording starts at 0:00.
+
+For a spoken question, press **Assist** to see the final answer. Review details stay out of the answer window.
 
 Live answers and transcription require internet access. The services bill the accounts that own the keys. This installer is unsigned. If SmartScreen or a workplace policy blocks it, contact your device administrator. [About SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
@@ -49,6 +51,6 @@ Use **General chat** to ask questions without a prompt or files. To use your own
 
 ## Release details
 
-The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.4-74) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
+The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.5-75) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
