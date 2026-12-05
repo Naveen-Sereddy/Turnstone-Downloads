@@ -4,7 +4,7 @@ Practice interviews with your résumé and notes. Type a question, or turn on li
 
 ## Download Turnstone
 
-**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.3-73/Turnstone-Windows-Setup.exe)** · Windows 0.3.3, build 73 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
+**[Download for Windows](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/windows-0.3.4-74/Turnstone-Windows-Setup.exe)** · Windows 0.3.4, build 74 release candidate. The installer selects the version for your PC. You can download it without a GitHub account.
 
 [Download for Mac](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/download/desktop-0.3.0-70-preview/Turnstone-0.3.0-70-universal-preview.dmg) · macOS 15 or later, Intel and Apple silicon.
 
@@ -22,7 +22,7 @@ Live answers and transcription require internet access. The services bill the ac
 
 ## Update Turnstone on Windows
 
-If you already have Turnstone, close it and install Build 73 over your current copy. Once Build 73 is installed, open **Settings → About**. When a newer build appears, choose **Update and restart**. Turnstone verifies the download, updates your installed copy and reopens the app.
+If you have Build 73 or later, open **Settings → About**, then choose **Update and restart** when a new build appears. Turnstone verifies the download, updates your installed copy and reopens the app. If you have an earlier build, close it and run the installer over your current copy.
 
 ## Install on Mac
 
@@ -36,7 +36,7 @@ In **Settings → Security**, verify your DeepSeek key, choose a model and click
 
 The picture button includes the selected screen or window when you submit a question. The eye asks Windows to hide Turnstone from supported screen captures while it remains visible to you. Click again to turn either option off. When sharing a window, choose your document or presentation. Selecting Turnstone itself can send its live contents even with the eye on. Check the receiving side in your meeting app before sharing sensitive content.
 
-Use **General chat** to ask questions without a prompt or files. To use your own material, open **Settings → Modes → New Mode**, give it a name and enter an optional prompt. Under **Manage files**, choose **Resume** or **Supporting document**, then **Import and attach file**. Review the selections and click **Save and use Mode**.
+Use **General chat** to ask questions without a prompt or files. To use your own material, open **Settings → Modes → New Mode**, give it a name and write your instructions or paste the job description in **Mode prompt**. Select **Additional files → Add files** to attach a résumé or other files. Review the selections and click **Save and use Mode**.
 
 ## Hear the room and the laptop on Windows
 
@@ -49,6 +49,6 @@ Use **General chat** to ask questions without a prompt or files. To use your own
 
 ## Release details
 
-The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.3-73) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
+The Windows installer contains native x64 and Arm64 versions. See the release notes for the Windows editions tested, outstanding checks and the SHA-256 checksum. [Windows release notes and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/windows-0.3.4-74) · [Mac release and checksum](https://github.com/Naveen-Sereddy/Turnstone-Downloads/releases/tag/desktop-0.3.0-70-preview)
 
 Naveen-Sereddy
